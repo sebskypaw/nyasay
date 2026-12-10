@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <string.h>
 #include <time.h>
 
@@ -24,12 +25,15 @@ int main(int argc, char** argv)
 		choices[i] = rand() % COUNTS[i];
 	}
 
-	char buf[BUFSIZ];
-	fgets(buf, BUFSIZ, stdin);
 	fputs("(nya! ", stdout);
-	for(int i = 0; i < strlen(buf); i++)
-		if(buf[i] != '\n')
-			putchar(buf[i]);
+	char input;
+	while(!feof(stdin)) {
+		input = getchar();
+		// it would be better to just ignore the last line...
+		// but for now this works ;p
+		if(input != '\n')
+			putchar(input);
+	}
 	// TODO: add template file for customizaion
 	puts(")");
 	puts("  V");
