@@ -1,2 +1,2 @@
 build: src/nyasay.c src/parts.h
-	cc src/nyasay.c -o bin/nyasay
+	$(CC) src/nyasay.c -o bin/nyasay
